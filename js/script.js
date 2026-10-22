@@ -1,14 +1,4 @@
-/**
- * ====================================================================
- * LÓGICA PRINCIPAL DO PORTFÓLIO (VANILLA JS)
- * ====================================================================
- * 
- * Este arquivo lê os dados do arquivo 'js/dados.js' e preenche
- * dinamicamente as páginas HTML (Início, Sobre mim e Projetos).
- * 
- * Nenhuma alteração é necessária neste arquivo para mudar seu conteúdo;
- * personalize tudo através do arquivo 'js/dados.js'.
- */
+/* LÓGICA PRINCIPAL DO PORTFÓLIO (VANILLA JS) */
 
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Verifica se os dados foram carregados corretamente
@@ -27,10 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
   console.log('✅ Portfólio carregado com sucesso a partir de js/dados.js');
 });
 
-/**
- * Preenche informações do perfil (foto, nome, cargo e rodapé)
- * presentes em todas as páginas.
- */
+// Preenche informações do perfil (foto, nome, cargo e rodapé) presentes em todas as páginas.
 function inicializarPerfil() {
   const { nome, cargo, foto } = portfolioData.perfil || {};
 
@@ -66,10 +53,7 @@ function inicializarPerfil() {
   });
 }
 
-/**
- * Preenche os links das redes sociais (GitHub e LinkedIn).
- * Trata links vazios com elegância.
- */
+// Preenche os links das redes sociais (GitHub e LinkedIn).
 function inicializarRedesSociais() {
   const { github, linkedin } = portfolioData.perfil || {};
 
@@ -98,10 +82,7 @@ function inicializarRedesSociais() {
   }
 }
 
-/**
- * Configura o botão de certificados na página inicial.
- * Abre a pasta do Google Drive configurada em js/dados.js.
- */
+ // Configura o botão de certificados na página inicial.
 function inicializarCertificados() {
   const btnCertificados = document.getElementById('btn-certificados');
   if (!btnCertificados) return;
@@ -122,10 +103,7 @@ function inicializarCertificados() {
   }
 }
 
-/**
- * Renderiza o texto da seção "Sobre mim" na página sobre.html.
- * Suporta múltiplas linhas divididas em parágrafos semânticos.
- */
+// Renderiza o texto da seção "Sobre mim" na página sobre.html.
 function inicializarSobre() {
   const containerSobre = document.getElementById('sobre-texto');
   if (!containerSobre) return;
@@ -151,10 +129,7 @@ function inicializarSobre() {
   });
 }
 
-/**
- * Renderiza dinamicamente os cards de projetos na página projetos.html.
- * Para adicionar ou remover projetos, altere apenas o array 'projetos' em js/dados.js.
- */
+//  Renderiza dinamicamente os cards de projetos na página projetos.html.
 function inicializarProjetos() {
   const gridProjetos = document.getElementById('projetos-grid');
   if (!gridProjetos) return;
