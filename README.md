@@ -23,6 +23,7 @@
 - [Estrutura de arquivos](#estrutura-de-arquivos)
 - [Como atualizar o conteúdo](#como-atualizar-o-conteúdo)
 - [Como executar localmente](#como-executar-localmente)
+- [Padronização do código](#padronização-do-código)
 - [Publicação](#publicação)
 - [Histórico](#histórico)
 - [Autor](#autor)
@@ -39,11 +40,11 @@ Todo o conteúdo do site (perfil, texto "Sobre mim", habilidades, certificados e
 
 ## Páginas
 
-| Página | O que mostra |
-|---|---|
-| **Início** (`index.html`) | Foto, nome, cargo, atalhos para as outras páginas, certificados e redes sociais. |
-| **Sobre mim** (`sobre.html`) | Trajetória e objetivos, mais a lista de habilidades agrupadas por área. |
-| **Projetos** (`projetos.html`) | Cards dos projetos agrupados em *Programa Trilhas* e *Projetos acadêmicos e pessoais*. |
+| Página                         | O que mostra                                                                           |
+| ------------------------------ | -------------------------------------------------------------------------------------- |
+| **Início** (`index.html`)      | Foto, nome, cargo, atalhos para as outras páginas, certificados e redes sociais.       |
+| **Sobre mim** (`sobre.html`)   | Trajetória e objetivos, mais a lista de habilidades agrupadas por área.                |
+| **Projetos** (`projetos.html`) | Cards dos projetos agrupados em _Programa Trilhas_ e _Projetos acadêmicos e pessoais_. |
 
 ---
 
@@ -63,12 +64,12 @@ Todo o conteúdo do site (perfil, texto "Sobre mim", habilidades, certificados e
 
 ## Tecnologias
 
-| Tecnologia | Uso |
-|---|---|
-| **HTML5** | Estrutura semântica das páginas e meta tags. |
-| **CSS3** | Variáveis (design tokens), Flexbox, CSS Grid, gradientes, `backdrop-filter` e media queries. |
-| **JavaScript (ES6+)** | Leitura dos dados, criação dos elementos no DOM e agrupamento dos projetos. |
-| **GitHub Pages** | Hospedagem gratuita do site. |
+| Tecnologia            | Uso                                                                                          |
+| --------------------- | -------------------------------------------------------------------------------------------- |
+| **HTML5**             | Estrutura semântica das páginas e meta tags.                                                 |
+| **CSS3**              | Variáveis (design tokens), Flexbox, CSS Grid, gradientes, `backdrop-filter` e media queries. |
+| **JavaScript (ES6+)** | Leitura dos dados, criação dos elementos no DOM e agrupamento dos projetos.                  |
+| **GitHub Pages**      | Hospedagem gratuita do site.                                                                 |
 
 ---
 
@@ -132,9 +133,12 @@ Segundo parágrafo...`,
 
 ```javascript
 habilidades: [
-  { grupo: "Front-end", itens: ["HTML5 semântico", "CSS3", "JavaScript (ES6+)"] },
-  { grupo: "Ferramentas e práticas", itens: ["Git", "GitHub", "Figma"] }
-]
+  {
+    grupo: "Front-end",
+    itens: ["HTML5 semântico", "CSS3", "JavaScript (ES6+)"],
+  },
+  { grupo: "Ferramentas e práticas", itens: ["Git", "GitHub", "Figma"] },
+];
 ```
 
 ### Projetos
@@ -142,15 +146,15 @@ habilidades: [
 ```javascript
 projetos: [
   {
-    categoria: "Programa Trilhas",              // agrupa os cards
+    categoria: "Programa Trilhas", // agrupa os cards
     titulo: "Formulário de Inscrição — Desafio 2",
     descricao: "Página de inscrição feita a partir de um layout no Figma...",
     imagem: "assets/img/desafio2-formulario.jpg",
     tecnologias: ["HTML5", "CSS3 (BEM)", "JavaScript"],
     demo: "https://lucasa51.github.io/Desafio2Trilhas/", // opcional
-    url: "https://github.com/lucasA51/Desafio2Trilhas"   // repositório
-  }
-]
+    url: "https://github.com/lucasA51/Desafio2Trilhas", // repositório
+  },
+];
 ```
 
 - As categorias aparecem na ordem em que surgem na lista.
@@ -160,7 +164,7 @@ projetos: [
 
 ```javascript
 certificados: {
-  urlPasta: "https://drive.google.com/drive/folders/..."
+  urlPasta: "https://drive.google.com/drive/folders/...";
 }
 ```
 
@@ -184,6 +188,22 @@ Depois, use uma das opções:
   ```bash
   python3 -m http.server 8000
   ```
+
+---
+
+## Padronização do código
+
+O código é formatado com o [Prettier](https://prettier.io/). As regras ficam em `.prettierrc.json`, e o `.editorconfig` mantém indentação, quebras de linha e codificação iguais em qualquer editor.
+
+```bash
+# formata todos os arquivos
+npx prettier --write .
+
+# só verifica, sem alterar nada
+npx prettier --check .
+```
+
+No VS Code, a extensão **Prettier - Code formatter** com "Format On Save" aplica as mesmas regras ao salvar.
 
 ---
 
