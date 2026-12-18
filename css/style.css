@@ -2,48 +2,62 @@
  * ====================================================================
  * ESTILOS GLOBAIS DO PORTFÓLIO
  * ====================================================================
- * 
- * Criado no Desafio 1 e atualizado no Desafio Final do Programa Trilhas
- * Identidade visual: Fundo suave em gradiente difuso pastel (lavanda, rosa e azul),
- * cartões e botões translúcidos com borda fina e design minimalista.
+ *
+ * Criado no Desafio 1 e redesenhado no Desafio Final do Programa Trilhas.
+ * Identidade visual escura, a mesma do README do perfil no GitHub:
+ * fundo #0d1117 com grade sutil e brilhos, degradê violeta → ciano → rosa,
+ * cartões com borda fina e detalhes em fonte monoespaçada.
  */
 
 /* --------------------------------------------------------------------
-   1. VARIÁVEIS CSS (DESIGN TOKENS)
+   1. VARIÁVEIS (DESIGN TOKENS)
 -------------------------------------------------------------------- */
 :root {
-  /* Cores principais */
-  --bg-color: #ffffff;
-  --text-primary: #18181b;
-  --text-secondary: #3f3f46;
-  --text-muted: #71717a;
+  color-scheme: dark;
 
-  /* Botões e Superfícies translúcidas (efeito glassmorphism suave) */
-  --btn-bg: rgba(255, 255, 255, 0.45);
-  --btn-bg-hover: rgba(255, 255, 255, 0.75);
-  --btn-border: #27272a;
-  --btn-border-hover: #09090b;
+  /* Superfícies */
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface-2: #1c2128;
+  --border: #30363d;
+  --border-hover: #484f58;
 
-  --card-bg: rgba(255, 255, 255, 0.55);
-  --card-border: rgba(39, 39, 42, 0.2);
-  --card-border-hover: rgba(39, 39, 42, 0.4);
+  /* Texto */
+  --text: #e6edf3;
+  --text-secondary: #c9d1d9;
+  --muted: #8b949e;
+  --faint: #6e7681;
 
-  /* Dimensões e Espaçamentos */
-  --btn-max-width: 454px;
-  --btn-height: 48px;
-  --radius-btn: 8px;
-  --radius-card: 12px;
-  --radius-circle: 50%;
+  /* Destaques */
+  --violet: #a78bfa;
+  --violet-strong: #7c3aed;
+  --cyan: #22d3ee;
+  --pink: #f472b6;
+  --green: #3fb950;
+  --string: #a5d6ff;
+  --gradient: linear-gradient(
+    90deg,
+    var(--violet),
+    var(--cyan) 55%,
+    var(--pink)
+  );
 
   /* Tipografia */
-  --font-family:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
-    Arial, sans-serif;
-  --transition-default: all 0.2s ease-in-out;
+  --font-sans: "Inter", "Segoe UI", Ubuntu, "Helvetica Neue", Arial, sans-serif;
+  --font-mono:
+    "JetBrains Mono", "Fira Code", Consolas, "DejaVu Sans Mono", monospace;
+
+  /* Medidas */
+  --container: 1120px;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --header-height: 64px;
+  --transition: 0.2s ease;
 }
 
 /* --------------------------------------------------------------------
-   2. RESET E CONFIGURAÇÕES GLOBAIS
+   2. RESET E BASE
 -------------------------------------------------------------------- */
 *,
 *::before,
@@ -54,569 +68,1092 @@
 }
 
 html {
-  font-size: 16px;
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   min-height: 100vh;
-  font-family: var(--font-family);
-  color: var(--text-primary);
-  background-color: var(--bg-color);
-
-  /*
-   * Fundo pastel difuso reproduzindo fielmente o Figma:
-   * - Topo direito: lavanda / roxo pastel
-   * - Base esquerda: rosa / lilás pastel
-   * - Centro-esquerda: azul pastel / ciano suave
-   * - Centro-direita: lavanda suave
-   */
-  background-image:
-    radial-gradient(
-      circle at 100% 12%,
-      rgba(192, 170, 230, 0.75) 0%,
-      rgba(207, 163, 227, 0.35) 35%,
-      transparent 65%
-    ),
-    radial-gradient(
-      circle at 0% 88%,
-      rgba(228, 178, 229, 0.75) 0%,
-      rgba(212, 175, 228, 0.35) 35%,
-      transparent 65%
-    ),
-    radial-gradient(
-      circle at 0% 38%,
-      rgba(217, 224, 246, 0.75) 0%,
-      rgba(226, 237, 249, 0.4) 30%,
-      transparent 60%
-    ),
-    radial-gradient(
-      circle at 95% 45%,
-      rgba(213, 179, 231, 0.4) 0%,
-      transparent 45%
-    );
-  background-attachment: fixed;
-  background-repeat: no-repeat;
-  background-size: cover;
-
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
-/* --------------------------------------------------------------------
-   3. ESTRUTURA PRINCIPAL (CONTAINER)
--------------------------------------------------------------------- */
-.pagina-container {
-  width: 100%;
-  max-width: 900px;
-  min-height: 100vh;
-  margin: 0 auto;
-  padding: 48px 20px 32px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-/* --------------------------------------------------------------------
-   4. CABEÇALHO DO PERFIL (COMPARTILHADO EM TODAS AS PÁGINAS)
--------------------------------------------------------------------- */
-.perfil-cabecalho {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  margin-bottom: 28px;
-}
-
-.perfil-foto-container {
-  width: 94px;
-  height: 94px;
-  margin-bottom: 16px;
-  position: relative;
-}
-
-.perfil-foto {
-  width: 100%;
-  height: 100%;
-  border-radius: var(--radius-circle);
-  object-fit: cover;
+img {
   display: block;
-  border: 1px solid #71717a;
-  background-color: #ffffff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  max-width: 100%;
 }
 
-.perfil-nome {
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  margin-bottom: 6px;
-  letter-spacing: -0.01em;
+a {
+  color: inherit;
 }
 
-.perfil-cargo {
-  font-size: 0.95rem;
-  font-weight: 400;
-  color: var(--text-secondary);
+ul {
+  list-style: none;
 }
 
-/* --------------------------------------------------------------------
-   5. BOTÕES DE NAVEGAÇÃO PRINCIPAIS (INDEX E PÁGINAS)
--------------------------------------------------------------------- */
-.menu-botoes {
-  width: 100%;
-  max-width: var(--btn-max-width);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+::selection {
+  background: rgba(167, 139, 250, 0.35);
+  color: var(--text);
 }
 
-.btn-principal {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: var(--btn-height);
-  padding: 0 16px;
-  border: 1px solid var(--btn-border);
-  border-radius: var(--radius-btn);
-  background-color: var(--btn-bg);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: var(--text-primary);
-  font-size: 0.95rem;
-  font-weight: 500;
-  text-decoration: none;
-  cursor: pointer;
-  transition: var(--transition-default);
-  user-select: none;
-}
-
-.btn-principal:hover {
-  background-color: var(--btn-bg-hover);
-  border-color: var(--btn-border-hover);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-}
-
-.btn-principal:active {
-  transform: translateY(0);
-}
-
-.btn-principal:focus-visible {
-  outline: 2px solid #6366f1;
-  outline-offset: 2px;
-}
-
-/* Variação secundária (ex: botões de navegação voltar) */
-.btn-secundario {
-  background-color: rgba(255, 255, 255, 0.3);
-  border-color: rgba(39, 39, 42, 0.4);
-}
-
-.btn-secundario:hover {
-  background-color: rgba(255, 255, 255, 0.65);
-}
-
-/* --------------------------------------------------------------------
-   6. ÍCONES DE REDES SOCIAIS
--------------------------------------------------------------------- */
-.redes-sociais {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  margin-top: 32px;
-}
-
-.rede-icone-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  color: var(--text-primary);
-  text-decoration: none;
-  transition: var(--transition-default);
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
   border-radius: 4px;
 }
 
-.rede-icone-link svg {
-  width: 24px;
-  height: 24px;
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Link "pular para o conteúdo" (aparece só ao receber foco pelo teclado) */
+.pular-conteudo {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--violet);
+  color: var(--bg);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pular-conteudo:focus {
+  top: 12px;
+}
+
+/* --------------------------------------------------------------------
+   3. FUNDO DECORATIVO (GRADE + BRILHOS)
+-------------------------------------------------------------------- */
+.fundo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fundo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse at 50% 20%, #000 10%, transparent 70%);
+  -webkit-mask-image: radial-gradient(
+    ellipse at 50% 20%,
+    #000 10%,
+    transparent 70%
+  );
+}
+
+.brilho {
+  position: absolute;
+  width: 640px;
+  height: 640px;
+  border-radius: 50%;
+  filter: blur(20px);
+  animation: pulsar 8s ease-in-out infinite;
+}
+
+.brilho--violeta {
+  top: -280px;
+  left: -200px;
+  background: radial-gradient(
+    circle,
+    rgba(124, 58, 237, 0.42),
+    transparent 65%
+  );
+}
+
+.brilho--ciano {
+  right: -240px;
+  bottom: -300px;
+  background: radial-gradient(circle, rgba(8, 145, 178, 0.35), transparent 65%);
+  animation-delay: -4s;
+}
+
+@keyframes pulsar {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+/* --------------------------------------------------------------------
+   4. LAYOUT GERAL
+-------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+main {
+  flex: 1;
+}
+
+.secao {
+  padding: 48px 0;
+}
+
+.texto-degrade {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Rótulo em fonte mono, no estilo de um prompt de terminal */
+.prompt {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.prompt__seta {
+  color: var(--green);
+}
+
+.prompt__caminho {
+  color: var(--cyan);
+}
+
+/* --------------------------------------------------------------------
+   5. CABEÇALHO E NAVEGAÇÃO
+-------------------------------------------------------------------- */
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid rgba(48, 54, 61, 0.7);
+  background: rgba(13, 17, 23, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.topo__conteudo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: var(--header-height);
+}
+
+.logo {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.logo__chaves {
+  color: var(--muted);
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.menu__link {
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font-size: 0.925rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    color var(--transition),
+    background-color var(--transition);
+}
+
+.menu__link:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.menu__link[aria-current="page"] {
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: inset 0 -2px 0 var(--violet);
+}
+
+.topo__redes {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* --------------------------------------------------------------------
+   6. BOTÕES E ÍCONES
+-------------------------------------------------------------------- */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    background-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.botao:hover {
+  border-color: var(--border-hover);
+  background: var(--surface-2);
+  transform: translateY(-1px);
+}
+
+.botao svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
   fill: currentColor;
 }
 
-.rede-icone-link:hover {
-  color: #4f46e5;
-  transform: translateY(-2px);
+.botao--primario {
+  border-color: transparent;
+  background:
+    linear-gradient(var(--bg), var(--bg)) padding-box,
+    var(--gradient) border-box;
+  border: 1px solid transparent;
+  box-shadow: 0 0 0 0 rgba(167, 139, 250, 0);
 }
 
-.rede-icone-link:focus-visible {
-  outline: 2px solid #6366f1;
-  outline-offset: 3px;
+.botao--primario:hover {
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--gradient) border-box;
+  box-shadow: 0 0 24px rgba(167, 139, 250, 0.25);
 }
 
-/* --------------------------------------------------------------------
-   7. RODAPÉ
--------------------------------------------------------------------- */
-.rodape {
-  margin-top: 36px;
-  text-align: center;
+.botao--pequeno {
+  min-height: 38px;
+  padding: 0 14px;
   font-size: 0.875rem;
-  color: var(--text-secondary);
 }
 
-.rodape-coracao {
-  color: inherit;
-  display: inline-block;
-  margin: 0 2px;
+.botao.desabilitado {
+  opacity: 0.55;
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
+.icone-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  transition:
+    color var(--transition),
+    background-color var(--transition);
+}
+
+.icone-link:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.icone-link svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
 }
 
 /* --------------------------------------------------------------------
-   8. PÁGINA "SOBRE MIM"
+   7. HERO (PÁGINA INICIAL)
 -------------------------------------------------------------------- */
-.secao-sobre {
-  width: 100%;
-  max-width: 620px;
-  display: flex;
-  flex-direction: column;
+.hero {
+  padding: 72px 0 56px;
+}
+
+.hero__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   align-items: center;
-  margin-bottom: 24px;
+  gap: 48px;
 }
 
-.card-sobre {
-  width: 100%;
-  background: var(--card-bg);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius-card);
-  padding: 32px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
-  margin-bottom: 24px;
-}
-
-.card-sobre h2 {
-  font-size: 1.25rem;
-  font-weight: 600;
-  margin-bottom: 18px;
-  color: var(--text-primary);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-  padding-bottom: 10px;
-}
-
-.sobre-texto {
-  font-size: 0.975rem;
-  line-height: 1.7;
-  color: var(--text-secondary);
+.hero__perfil {
   display: flex;
-  flex-direction: column;
+  align-items: center;
   gap: 16px;
-}
-
-.sobre-texto p {
-  text-align: justify;
-}
-
-.navegacao-pagina {
-  width: 100%;
-  max-width: var(--btn-max-width);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-/* --------------------------------------------------------------------
-   9. PÁGINA "VEJA MEUS PROJETOS"
--------------------------------------------------------------------- */
-.secao-projetos {
-  width: 100%;
-  max-width: 860px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   margin-bottom: 28px;
 }
 
-.secao-projetos-titulo {
-  font-size: 1.25rem;
-  font-weight: 600;
-  margin-bottom: 20px;
-  text-align: center;
-  color: var(--text-primary);
+/* Foto com anel em degradê girando */
+.avatar {
+  position: relative;
+  flex-shrink: 0;
+  width: 72px;
+  height: 72px;
+  padding: 3px;
+  border-radius: 50%;
+  isolation: isolate;
 }
 
-.projetos-grid {
+.avatar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    var(--violet),
+    var(--cyan),
+    var(--pink),
+    var(--violet)
+  );
+  animation: girar 6s linear infinite;
+}
+
+.avatar img {
   width: 100%;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 22px;
+  height: 100%;
+  border: 3px solid var(--bg);
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--surface);
+}
+
+.avatar--grande {
+  width: 120px;
+  height: 120px;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hero__titulo {
+  font-size: clamp(2.6rem, 6vw, 4.25rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  margin: 12px 0 20px;
+}
+
+.hero__titulo span {
+  display: block;
+  width: fit-content;
+}
+
+/* Subtítulo "digitado" com cursor piscando */
+.digitando {
+  display: inline-block;
+  max-width: 100%;
+  font-family: var(--font-mono);
+  font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+  color: var(--text-secondary);
+}
+
+.digitando__texto {
+  display: inline-block;
+  vertical-align: bottom;
+  overflow: hidden;
+  white-space: nowrap;
+  width: calc(var(--caracteres, 40) * 1ch);
+  animation: digitar 2.2s steps(var(--caracteres, 40), end) 0.5s backwards;
+}
+
+.digitando::after {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 1.15em;
+  margin-left: 6px;
+  vertical-align: text-bottom;
+  border-radius: 2px;
+  background: var(--cyan);
+  animation: piscar 1s steps(1) infinite;
+}
+
+@keyframes digitar {
+  from {
+    width: 0;
+  }
+}
+
+@keyframes piscar {
+  50% {
+    opacity: 0;
+  }
+}
+
+.hero__resumo {
+  max-width: 560px;
+  margin: 20px 0 32px;
+  color: var(--muted);
+  font-size: 1.075rem;
+}
+
+.hero__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-bottom: 32px;
 }
 
-.card-projeto {
-  background: var(--card-bg);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius-card);
+/* Lista de "chips" (stack, habilidades) */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  padding: 5px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(22, 27, 34, 0.8);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  transition:
+    border-color var(--transition),
+    color var(--transition);
+}
+
+.chip:hover {
+  border-color: var(--violet);
+  color: var(--text);
+}
+
+/* Janela de código decorativa */
+.janela-codigo {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: rgba(22, 27, 34, 0.92);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(167, 139, 250, 0.06);
   overflow: hidden;
+  animation: flutuar 6s ease-in-out infinite;
+}
+
+.janela-codigo__barra {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.janela-codigo__ponto {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.janela-codigo__ponto:nth-child(1) {
+  background: #ff5f57;
+}
+.janela-codigo__ponto:nth-child(2) {
+  background: #febc2e;
+}
+.janela-codigo__ponto:nth-child(3) {
+  background: #28c840;
+}
+
+.janela-codigo__arquivo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.janela-codigo pre {
+  margin: 0;
+  padding: 20px 20px 24px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  line-height: 1.9;
+  counter-reset: linha;
+}
+
+.janela-codigo .linha::before {
+  counter-increment: linha;
+  content: counter(linha);
+  display: inline-block;
+  width: 2ch;
+  margin-right: 20px;
+  color: #484f58;
+  text-align: right;
+}
+
+.tk-palavra {
+  color: var(--pink);
+}
+.tk-chave {
+  color: var(--cyan);
+}
+.tk-texto {
+  color: var(--string);
+}
+.tk-valor {
+  color: var(--violet);
+}
+.tk-pontuacao {
+  color: var(--muted);
+}
+
+@keyframes flutuar {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Entrada suave dos elementos */
+.surgir {
+  animation: surgir 0.8s ease-out backwards;
+}
+
+.surgir--1 {
+  animation-delay: 0.1s;
+}
+.surgir--2 {
+  animation-delay: 0.25s;
+}
+.surgir--3 {
+  animation-delay: 0.4s;
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* --------------------------------------------------------------------
+   8. CABEÇALHO DAS PÁGINAS INTERNAS E TÍTULOS DE SEÇÃO
+-------------------------------------------------------------------- */
+.cabecalho-pagina {
+  padding: 64px 0 8px;
+}
+
+.cabecalho-pagina__titulo {
+  margin: 10px 0 12px;
+  font-size: clamp(2.2rem, 5vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.cabecalho-pagina__descricao {
+  max-width: 640px;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.titulo-secao {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.titulo-secao::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border), transparent);
+}
+
+.titulo-secao__numero {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--violet);
+}
+
+.secao__rodape {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+/* --------------------------------------------------------------------
+   9. CARTÕES GENÉRICOS (SOBRE MIM, HABILIDADES, PERFIL)
+-------------------------------------------------------------------- */
+.cartao {
+  position: relative;
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: rgba(22, 27, 34, 0.75);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.cartao__titulo {
+  margin-bottom: 20px;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.sobre-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.sobre-texto {
   display: flex;
   flex-direction: column;
-  transition: var(--transition-default);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  gap: 16px;
+  color: var(--text-secondary);
+  font-size: 1.02rem;
+  line-height: 1.8;
+}
+
+.sobre-lateral {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cartao-perfil {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.cartao-perfil__nome {
+  margin-top: 18px;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.cartao-perfil__cargo {
+  margin: 4px 0 20px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.cartao-perfil__acoes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.habilidades-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px;
+}
+
+.secao--colada {
+  padding-top: 0;
+}
+
+.habilidades-titulo {
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--violet);
+}
+
+.texto-vazio {
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------
+   10. CARTÕES DE PROJETO
+-------------------------------------------------------------------- */
+.projetos-grupos {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.projetos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: 24px;
+}
+
+.card-projeto {
+  --acento: var(--violet);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(var(--bg), var(--bg)) padding-box,
+    linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--acento) 80%, transparent),
+        var(--border) 45%,
+        var(--border)
+      )
+      border-box;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.card-projeto::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(
+    circle at 100% 0%,
+    color-mix(in srgb, var(--acento) 18%, transparent),
+    transparent 55%
+  );
+  pointer-events: none;
 }
 
 .card-projeto:hover {
-  transform: translateY(-3px);
-  border-color: var(--card-border-hover);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  transform: translateY(-4px);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.45),
+    0 0 32px color-mix(in srgb, var(--acento) 18%, transparent);
 }
 
-.card-imagem-wrapper {
-  width: 100%;
-  height: 160px;
-  background-color: #f4f4f5;
+.card-midia {
+  position: relative;
+  aspect-ratio: 2 / 1;
   overflow: hidden;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.card-midia::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(13, 17, 23, 0.55));
 }
 
 .card-imagem {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
-  transition: transform 0.3s ease;
+  object-position: top center;
+  transition: transform 0.4s ease;
 }
 
 .card-projeto:hover .card-imagem {
-  transform: scale(1.02);
+  transform: scale(1.04);
+}
+
+.selo-online {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border: 1px solid #238636;
+  border-radius: 999px;
+  background: rgba(15, 42, 26, 0.9);
+  color: var(--green);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.selo-online::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: piscar-suave 2s ease-in-out infinite;
+}
+
+@keyframes piscar-suave {
+  50% {
+    opacity: 0.35;
+  }
 }
 
 .card-conteudo {
-  padding: 20px;
+  position: relative;
+  z-index: 1;
   display: flex;
+  flex: 1;
   flex-direction: column;
-  flex-grow: 1;
+  padding: 22px 24px 24px;
+}
+
+.card-rotulo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--acento);
+}
+
+.card-icone {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, var(--acento), var(--cyan));
+  color: var(--bg);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0;
 }
 
 .card-titulo {
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  margin-bottom: 8px;
+  margin-bottom: 10px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
 }
 
 .card-descricao {
-  font-size: 0.875rem;
-  line-height: 1.5;
-  color: var(--text-secondary);
-  margin-bottom: 18px;
-  flex-grow: 1;
-}
-
-.btn-card {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 40px;
-  padding: 0 14px;
-  border: 1px solid var(--btn-border);
-  border-radius: var(--radius-btn);
-  background-color: var(--btn-bg);
-  color: var(--text-primary);
-  font-size: 0.875rem;
-  font-weight: 500;
-  text-decoration: none;
-  transition: var(--transition-default);
-  cursor: pointer;
-}
-
-.btn-card:hover {
-  background-color: var(--btn-bg-hover);
-  border-color: var(--btn-border-hover);
-}
-
-.btn-card:focus-visible {
-  outline: 2px solid #6366f1;
-  outline-offset: 2px;
-}
-
-.btn-card.desabilitado {
-  opacity: 0.6;
-  cursor: not-allowed;
-  border-style: dashed;
-}
-
-.projetos-vazio {
-  grid-column: 1 / -1;
-  text-align: center;
-  padding: 40px 20px;
-  background: var(--card-bg);
-  border: 1px dashed var(--card-border);
-  border-radius: var(--radius-card);
-  color: var(--text-muted);
-}
-
-/* --------------------------------------------------------------------
-   9.1 GRUPOS DE PROJETOS, TAGS E AÇÕES DOS CARDS
--------------------------------------------------------------------- */
-.secao-projetos-subtitulo {
-  max-width: 560px;
-  margin: -8px auto 28px;
-  text-align: center;
-  font-size: 0.95rem;
-  line-height: 1.6;
-  color: var(--text-secondary);
-}
-
-.projetos-grupos {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 36px;
-  margin-bottom: 32px;
-}
-
-.grupo-projetos .projetos-grid {
-  margin-bottom: 0;
-}
-
-.grupo-projetos-titulo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  margin-bottom: 16px;
-}
-
-.grupo-projetos-titulo::after {
-  content: "";
   flex: 1;
-  height: 1px;
-  background: var(--card-border);
+  margin-bottom: 18px;
+  color: var(--muted);
+  font-size: 0.925rem;
+  line-height: 1.65;
 }
 
-.lista-tags {
-  list-style: none;
+.lista-tecnologias {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 6px 16px;
+  margin-bottom: 22px;
 }
 
-.tag {
+.tecnologia {
   display: inline-flex;
   align-items: center;
-  padding: 3px 10px;
-  border: 1px solid rgba(79, 70, 229, 0.25);
-  border-radius: 999px;
-  background-color: rgba(255, 255, 255, 0.6);
-  color: #3730a3;
-  font-size: 0.75rem;
-  font-weight: 500;
-  line-height: 1.5;
-  white-space: nowrap;
+  gap: 7px;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
 }
 
-.card-tags {
-  margin-bottom: 18px;
+.tecnologia::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cor, var(--muted));
 }
 
 .card-acoes {
   display: flex;
   gap: 10px;
-  margin-top: auto;
 }
 
-.card-acoes .btn-card {
+.card-acoes .botao {
   flex: 1;
 }
 
-.btn-card--destaque {
-  background-color: #18181b;
-  border-color: #18181b;
-  color: #ffffff;
-}
-
-.btn-card--destaque:hover {
-  background-color: #3f3f46;
-  border-color: #3f3f46;
-  color: #ffffff;
-}
-
-/* Habilidades (página "Sobre mim") */
-.habilidades-lista {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.habilidades-titulo {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  margin-bottom: 10px;
-}
-
-.habilidades-lista .tag {
-  font-size: 0.8rem;
-  padding: 4px 12px;
+.projetos-vazio {
+  padding: 40px 20px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-lg);
+  color: var(--muted);
+  text-align: center;
 }
 
 /* --------------------------------------------------------------------
-   10. RESPONSIVIDADE (MEDIA QUERIES)
+   11. RODAPÉ
 -------------------------------------------------------------------- */
-@media (max-width: 600px) {
-  .pagina-container {
-    padding: 36px 16px 24px;
-    justify-content: flex-start;
+.rodape {
+  margin-top: 64px;
+  border-top: 1px solid var(--border);
+  background: rgba(13, 17, 23, 0.6);
+}
+
+.rodape__conteudo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 28px 24px;
+}
+
+.rodape__texto {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.rodape__assinatura {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--faint);
+}
+
+.rodape__coracao {
+  color: var(--pink);
+}
+
+.rodape__redes {
+  display: flex;
+  gap: 4px;
+}
+
+/* --------------------------------------------------------------------
+   12. RESPONSIVIDADE
+-------------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .hero__grade,
+  .sobre-grade {
+    grid-template-columns: 1fr;
   }
 
-  .perfil-foto-container {
-    width: 88px;
-    height: 88px;
+  .hero {
+    padding-top: 48px;
   }
 
-  .perfil-nome {
-    font-size: 1.1rem;
+  .janela-codigo {
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 16px;
   }
 
-  .perfil-cargo {
-    font-size: 0.9rem;
+  .topo__conteudo {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 12px;
+    padding: 10px 0;
   }
 
-  .menu-botoes,
-  .navegacao-pagina {
-    max-width: 100%;
+  .topo__redes {
+    display: none;
   }
 
-  .btn-principal {
-    height: 48px;
-    font-size: 0.925rem;
+  .menu__link {
+    padding: 6px 10px;
+    font-size: 0.875rem;
   }
 
-  .card-sobre {
-    padding: 22px 18px;
+  .cabecalho-pagina {
+    padding-top: 40px;
   }
 
-  .card-sobre h2 {
-    font-size: 1.15rem;
-  }
-
-  .sobre-texto {
-    font-size: 0.925rem;
+  .cartao {
+    padding: 24px 20px;
   }
 
   .projetos-grid {
     grid-template-columns: 1fr;
-    gap: 18px;
+  }
+
+  /* Em telas estreitas o subtítulo quebra linha, sem o efeito de digitação */
+  .digitando__texto {
+    display: inline;
+    width: auto;
+    white-space: normal;
+    animation: none;
+  }
+
+  .janela-codigo pre {
+    padding: 16px 14px 18px;
+    font-size: 0.74rem;
+  }
+
+  .janela-codigo .linha::before {
+    margin-right: 12px;
+  }
+
+  .hero__acoes .botao {
+    flex: 1 1 100%;
+  }
+
+  .rodape__conteudo {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* Respeita quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
 }

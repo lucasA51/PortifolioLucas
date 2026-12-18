@@ -1,5 +1,36 @@
 /* LÓGICA PRINCIPAL DO PORTFÓLIO (VANILLA JS) */
 
+// Cores das bolinhas de tecnologia nos cards (inspiradas nas cores de linguagem do GitHub)
+const CORES_TECNOLOGIAS = {
+  HTML5: "#e34c26",
+  CSS3: "#a371f7",
+  JavaScript: "#f1e05a",
+  Figma: "#f24e1e",
+  Git: "#f05032",
+  Java: "#b07219",
+  Spring: "#6db33f",
+  Thymeleaf: "#3fb950",
+  Bootstrap: "#7952b3",
+  MySQL: "#58a6ff",
+  C: "#a8b9cc",
+  Python: "#4b8bbe",
+  MQTT: "#d2a8ff",
+  "Node-RED": "#e5484d",
+  SciPy: "#8caae6",
+  Librosa: "#c084fc",
+  Google: "#34a853",
+};
+
+// Cores de destaque usadas quando o projeto não define "acento"
+const ACENTOS_PADRAO = [
+  "#a78bfa",
+  "#22d3ee",
+  "#f0b429",
+  "#58a6ff",
+  "#f472b6",
+  "#3fb950",
+];
+
 document.addEventListener("DOMContentLoaded", () => {
   // 1. Verifica se os dados foram carregados corretamente
   if (typeof portfolioData === "undefined") {
@@ -11,104 +42,130 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 2. Inicializa as seções da página atual
   inicializarPerfil();
+  inicializarStack();
   inicializarSobre();
   inicializarHabilidades();
+  inicializarDestaques();
   inicializarProjetos();
   inicializarCertificados();
   inicializarRedesSociais();
-
-  console.log("✅ Portfólio carregado com sucesso a partir de js/dados.js");
+  inicializarRodape();
 });
 
-// Preenche informações do perfil (foto, nome, cargo e rodapé) presentes em todas as páginas.
+// Preenche um conjunto de elementos marcados com data-perfil="<chave>".
+function preencherTexto(chave, texto) {
+  if (!texto) return;
+  document
+    .querySelectorAll(`[data-perfil="${chave}"]`)
+    .forEach((el) => (el.textContent = texto));
+}
+
+// Preenche as informações do perfil (foto, nome, cargo, subtítulo e resumo).
 function inicializarPerfil() {
-  const { nome, cargo, foto } = portfolioData.perfil || {};
+  const { nome, cargo, foto, subtitulo, resumo } = portfolioData.perfil || {};
 
-  // Nome do perfil
-  const elementosNome = document.querySelectorAll('[data-perfil="nome"]');
-  elementosNome.forEach((el) => {
-    if (nome) el.textContent = nome;
+  preencherTexto("nome", nome);
+  preencherTexto("cargo", cargo);
+  preencherTexto("resumo", resumo);
+  preencherTexto("rodape-nome", nome);
+
+  // Nome em duas linhas no título principal: a segunda metade fica em degradê
+  const tituloNome = document.querySelector('[data-perfil="nome-destaque"]');
+  if (tituloNome && nome) {
+    const palavras = nome.trim().split(/\s+/);
+    const metade = Math.ceil(palavras.length / 2);
+    const linha1 = document.createElement("span");
+    linha1.textContent = palavras.slice(0, metade).join(" ");
+    const linha2 = document.createElement("span");
+    linha2.className = "texto-degrade";
+    linha2.textContent = palavras.slice(metade).join(" ");
+    // O espaço entre as linhas mantém o nome correto para leitores de tela
+    tituloNome.replaceChildren(linha1, " ", linha2);
+  }
+
+  // Subtítulo "digitado": a animação usa a quantidade de caracteres do texto
+  document.querySelectorAll('[data-perfil="subtitulo"]').forEach((el) => {
+    if (subtitulo) el.textContent = subtitulo;
+    el.style.setProperty("--caracteres", el.textContent.length);
   });
 
-  // Cargo / descrição profissional
-  const elementosCargo = document.querySelectorAll('[data-perfil="cargo"]');
-  elementosCargo.forEach((el) => {
-    if (cargo) el.textContent = cargo;
+  // Foto de perfil, com imagem padrão se o arquivo não carregar
+  document.querySelectorAll('[data-perfil="foto"]').forEach((img) => {
+    if (!foto) return;
+    img.src = foto;
+    img.alt = `Foto de perfil de ${nome || "desenvolvedor"}`;
+    img.onerror = () => {
+      img.onerror = null;
+      img.src = "assets/img/perfil.svg";
+    };
   });
+}
 
-  // Foto de perfil
-  const elementosFoto = document.querySelectorAll('[data-perfil="foto"]');
-  elementosFoto.forEach((img) => {
-    if (foto) {
-      img.src = foto;
-      img.alt = `Foto de perfil de ${nome || "desenvolvedor"}`;
-      // Fallback em caso de erro no carregamento da imagem
-      img.onerror = () => {
-        img.src = "assets/img/perfil.svg";
-      };
-    }
-  });
+// Lista de tecnologias principais exibida na página inicial.
+function inicializarStack() {
+  const lista = document.getElementById("stack-lista");
+  if (!lista) return;
 
-  // Nome no rodapé
-  const elementosRodapeNome = document.querySelectorAll(
-    '[data-perfil="rodape-nome"]',
+  const stack = portfolioData.perfil && portfolioData.perfil.stack;
+  if (!Array.isArray(stack) || stack.length === 0) {
+    lista.remove();
+    return;
+  }
+
+  lista.replaceChildren(
+    ...stack.map((item) => {
+      const li = document.createElement("li");
+      li.className = "chip";
+      li.textContent = item;
+      return li;
+    }),
   );
-  elementosRodapeNome.forEach((el) => {
-    if (nome) el.textContent = nome;
+}
+
+// Preenche os links das redes sociais (GitHub e LinkedIn) em todas as posições da página.
+function inicializarRedesSociais() {
+  const perfil = portfolioData.perfil || {};
+
+  ["github", "linkedin"].forEach((rede) => {
+    const url = perfil[rede];
+    document.querySelectorAll(`[data-perfil="${rede}"]`).forEach((link) => {
+      if (url && url.trim() !== "") {
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      } else {
+        link.hidden = true;
+      }
+    });
   });
 }
 
-// Preenche os links das redes sociais (GitHub e LinkedIn).
-function inicializarRedesSociais() {
-  const { github, linkedin } = portfolioData.perfil || {};
-
-  const linkGithub = document.querySelector('[data-perfil="github"]');
-  if (linkGithub) {
-    if (github && github.trim() !== "") {
-      linkGithub.href = github;
-      linkGithub.target = "_blank";
-      linkGithub.rel = "noopener noreferrer";
-      linkGithub.setAttribute("aria-label", "Acessar perfil no GitHub");
-    } else {
-      linkGithub.style.display = "none";
-    }
-  }
-
-  const linkLinkedin = document.querySelector('[data-perfil="linkedin"]');
-  if (linkLinkedin) {
-    if (linkedin && linkedin.trim() !== "") {
-      linkLinkedin.href = linkedin;
-      linkLinkedin.target = "_blank";
-      linkLinkedin.rel = "noopener noreferrer";
-      linkLinkedin.setAttribute("aria-label", "Acessar perfil no LinkedIn");
-    } else {
-      linkLinkedin.style.display = "none";
-    }
-  }
-}
-
-// Configura o botão de certificados na página inicial.
+// Configura os links de certificados (menu, página inicial e "Sobre mim").
 function inicializarCertificados() {
-  const btnCertificados = document.getElementById("btn-certificados");
-  if (!btnCertificados) return;
+  const links = document.querySelectorAll("[data-certificados]");
+  if (links.length === 0) return;
 
   const urlPasta =
     portfolioData.certificados && portfolioData.certificados.urlPasta;
 
-  if (urlPasta && urlPasta.trim() !== "") {
-    btnCertificados.href = urlPasta;
-    btnCertificados.target = "_blank";
-    btnCertificados.rel = "noopener noreferrer";
-  } else {
-    // Caso o link ainda não tenha sido configurado
-    btnCertificados.href = "#";
-    btnCertificados.addEventListener("click", (e) => {
-      e.preventDefault();
-      alert(
-        "O link da pasta de certificados ainda não foi configurado. Você pode defini-lo no arquivo js/dados.js.",
-      );
-    });
-  }
+  links.forEach((link) => {
+    if (urlPasta && urlPasta.trim() !== "") {
+      link.href = urlPasta;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    } else {
+      // Sem link configurado, o item some para não levar a lugar nenhum
+      link.closest("li") ? link.closest("li").remove() : link.remove();
+    }
+  });
+}
+
+// Ano atual no rodapé.
+function inicializarRodape() {
+  const ano = String(new Date().getFullYear());
+  document.querySelectorAll("[data-ano]").forEach((el) => {
+    el.textContent = ano;
+  });
 }
 
 // Renderiza o texto da seção "Sobre mim" na página sobre.html.
@@ -124,18 +181,19 @@ function inicializarSobre() {
     return;
   }
 
-  // Divide o texto por quebras de linha duplas para criar parágrafos separados
+  // Divide o texto por linhas em branco para criar parágrafos separados
   const paragrafos = sobre
     .split(/\n\s*\n/)
     .map((p) => p.trim())
     .filter((p) => p.length > 0);
 
-  containerSobre.innerHTML = "";
-  paragrafos.forEach((texto) => {
-    const p = document.createElement("p");
-    p.textContent = texto;
-    containerSobre.appendChild(p);
-  });
+  containerSobre.replaceChildren(
+    ...paragrafos.map((texto) => {
+      const p = document.createElement("p");
+      p.textContent = texto;
+      return p;
+    }),
+  );
 }
 
 // Renderiza as habilidades agrupadas por área na página sobre.html.
@@ -145,7 +203,8 @@ function inicializarHabilidades() {
 
   const grupos = portfolioData.habilidades;
   if (!Array.isArray(grupos) || grupos.length === 0) {
-    container.closest(".card-sobre")?.remove();
+    const cartao = container.closest(".cartao");
+    if (cartao) cartao.remove();
     return;
   }
 
@@ -160,29 +219,35 @@ function inicializarHabilidades() {
     titulo.className = "habilidades-titulo";
     titulo.textContent = grupo;
 
+    const lista = document.createElement("ul");
+    lista.className = "chips";
+    itens.forEach((texto) => {
+      const item = document.createElement("li");
+      item.className = "chip";
+      item.textContent = texto;
+      lista.appendChild(item);
+    });
+
     bloco.appendChild(titulo);
-    bloco.appendChild(criarListaTags(itens));
+    bloco.appendChild(lista);
     container.appendChild(bloco);
   });
 }
 
-// Cria uma lista de "tags" (usada nas habilidades e nas tecnologias dos projetos).
-function criarListaTags(itens) {
-  const lista = document.createElement("ul");
-  lista.className = "lista-tags";
-  itens.forEach((texto) => {
-    const item = document.createElement("li");
-    item.className = "tag";
-    item.textContent = texto;
-    lista.appendChild(item);
-  });
-  return lista;
+// Descobre a cor da bolinha de uma tecnologia pelo primeiro termo do nome.
+function corDaTecnologia(nome) {
+  const chave = Object.keys(CORES_TECNOLOGIAS).find(
+    (k) => nome === k || nome.startsWith(`${k} `),
+  );
+  return chave ? CORES_TECNOLOGIAS[chave] : "#8b949e";
 }
 
 // Cria um botão de link do card (abre em nova aba).
-function criarBotaoCard(texto, href, classeExtra) {
+function criarBotaoCard(texto, href, primario) {
   const link = document.createElement("a");
-  link.className = classeExtra ? `btn-card ${classeExtra}` : "btn-card";
+  link.className = primario
+    ? "botao botao--pequeno botao--primario"
+    : "botao botao--pequeno";
   link.textContent = texto;
   link.href = href;
   link.target = "_blank";
@@ -191,30 +256,56 @@ function criarBotaoCard(texto, href, classeExtra) {
 }
 
 // Monta o card de um projeto.
-function criarCardProjeto(proj, index) {
+function criarCardProjeto(proj, index, nivelTitulo) {
   const card = document.createElement("article");
   card.className = "card-projeto";
+  card.style.setProperty(
+    "--acento",
+    proj.acento || ACENTOS_PADRAO[index % ACENTOS_PADRAO.length],
+  );
 
-  // Imagem com fallback
-  const imgWrapper = document.createElement("div");
-  imgWrapper.className = "card-imagem-wrapper";
+  const temDemo = proj.demo && proj.demo.trim() !== "";
+  const temRepo = proj.url && proj.url.trim() !== "";
+
+  // Imagem com fallback e selo "online" para projetos publicados
+  const midia = document.createElement("div");
+  midia.className = "card-midia";
 
   const img = document.createElement("img");
   img.className = "card-imagem";
   img.src = proj.imagem || "assets/img/projeto-exemplo.svg";
-  img.alt = `Imagem ilustrativa do projeto: ${proj.titulo || "Sem título"}`;
+  img.alt = `Imagem ilustrativa do projeto ${proj.titulo || ""}`.trim();
   img.loading = "lazy";
   img.onerror = () => {
     img.onerror = null;
     img.src = "assets/img/projeto-exemplo.svg";
   };
-  imgWrapper.appendChild(img);
+  midia.appendChild(img);
+
+  if (temDemo) {
+    const selo = document.createElement("span");
+    selo.className = "selo-online";
+    selo.textContent = "online";
+    midia.appendChild(selo);
+  }
 
   // Corpo do card
   const corpo = document.createElement("div");
   corpo.className = "card-conteudo";
 
-  const titulo = document.createElement("h4");
+  if (proj.rotulo || proj.categoria) {
+    const rotulo = document.createElement("p");
+    rotulo.className = "card-rotulo";
+    const icone = document.createElement("span");
+    icone.className = "card-icone";
+    icone.setAttribute("aria-hidden", "true");
+    icone.textContent = "</>";
+    rotulo.appendChild(icone);
+    rotulo.append(proj.rotulo || proj.categoria);
+    corpo.appendChild(rotulo);
+  }
+
+  const titulo = document.createElement(nivelTitulo);
   titulo.className = "card-titulo";
   titulo.textContent = proj.titulo || `Projeto ${index + 1}`;
 
@@ -227,34 +318,36 @@ function criarCardProjeto(proj, index) {
   corpo.appendChild(desc);
 
   if (Array.isArray(proj.tecnologias) && proj.tecnologias.length > 0) {
-    const tags = criarListaTags(proj.tecnologias);
-    tags.classList.add("card-tags");
-    tags.setAttribute("aria-label", "Tecnologias utilizadas");
-    corpo.appendChild(tags);
+    const lista = document.createElement("ul");
+    lista.className = "lista-tecnologias";
+    lista.setAttribute("aria-label", "Tecnologias utilizadas");
+    proj.tecnologias.forEach((tec) => {
+      const item = document.createElement("li");
+      item.className = "tecnologia";
+      item.style.setProperty("--cor", corDaTecnologia(tec));
+      item.textContent = tec;
+      lista.appendChild(item);
+    });
+    corpo.appendChild(lista);
   }
 
   // Botões: versão publicada (se houver) e repositório
   const acoes = document.createElement("div");
   acoes.className = "card-acoes";
 
-  const temDemo = proj.demo && proj.demo.trim() !== "";
-  const temRepo = proj.url && proj.url.trim() !== "";
-
   if (temDemo) {
-    acoes.appendChild(
-      criarBotaoCard("Ver online", proj.demo, "btn-card--destaque"),
-    );
+    acoes.appendChild(criarBotaoCard("Ver online", proj.demo, true));
   }
 
   if (temRepo) {
     acoes.appendChild(
-      criarBotaoCard(temDemo ? "Código" : "Ver projeto", proj.url),
+      criarBotaoCard(temDemo ? "Código" : "Ver código", proj.url, !temDemo),
     );
   }
 
   if (!temDemo && !temRepo) {
     const link = document.createElement("a");
-    link.className = "btn-card desabilitado";
+    link.className = "botao botao--pequeno desabilitado";
     link.href = "#";
     link.textContent = "Link em breve";
     link.setAttribute("aria-disabled", "true");
@@ -263,12 +356,35 @@ function criarCardProjeto(proj, index) {
   }
 
   corpo.appendChild(acoes);
-  card.appendChild(imgWrapper);
+  card.appendChild(midia);
   card.appendChild(corpo);
   return card;
 }
 
-// Renderiza dinamicamente os cards de projetos na página projetos.html,
+// Mostra na página inicial os projetos marcados com "destaque: true".
+function inicializarDestaques() {
+  const grid = document.getElementById("destaques-grid");
+  if (!grid) return;
+
+  const projetos = Array.isArray(portfolioData.projetos)
+    ? portfolioData.projetos
+    : [];
+  const destaques = projetos.filter((p) => p.destaque);
+
+  if (destaques.length === 0) {
+    const secao = grid.closest("section");
+    if (secao) secao.remove();
+    return;
+  }
+
+  grid.replaceChildren(
+    ...destaques.map((proj) =>
+      criarCardProjeto(proj, projetos.indexOf(proj), "h3"),
+    ),
+  );
+}
+
+// Renderiza os cards de projetos na página projetos.html,
 // agrupados pela propriedade "categoria" de cada projeto.
 function inicializarProjetos() {
   const containerProjetos = document.getElementById("projetos-grid");
@@ -296,24 +412,28 @@ function inicializarProjetos() {
   });
 
   containerProjetos.innerHTML = "";
-  let indiceGlobal = 0;
+  let numeroGrupo = 0;
 
   grupos.forEach((lista, categoria) => {
+    numeroGrupo++;
     const secao = document.createElement("section");
     secao.className = "grupo-projetos";
 
-    const idTitulo = `grupo-${indiceGlobal}`;
-    const titulo = document.createElement("h3");
-    titulo.className = "grupo-projetos-titulo";
+    const idTitulo = `grupo-${numeroGrupo}`;
+    const titulo = document.createElement("h2");
+    titulo.className = "titulo-secao";
     titulo.id = idTitulo;
-    titulo.textContent = categoria;
+
+    const numero = document.createElement("span");
+    numero.className = "titulo-secao__numero";
+    numero.textContent = `${String(numeroGrupo).padStart(2, "0")}.`;
+    titulo.append(numero, ` ${categoria}`);
     secao.setAttribute("aria-labelledby", idTitulo);
 
     const grid = document.createElement("div");
     grid.className = "projetos-grid";
     lista.forEach((proj) => {
-      grid.appendChild(criarCardProjeto(proj, indiceGlobal));
-      indiceGlobal++;
+      grid.appendChild(criarCardProjeto(proj, projetos.indexOf(proj), "h3"));
     });
 
     secao.appendChild(titulo);

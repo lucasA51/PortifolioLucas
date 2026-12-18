@@ -5,7 +5,7 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222222?style=for-the-badge&logo=githubpages&logoColor=white)
 
-> Portfólio pessoal responsivo para apresentar minha trajetória, minhas habilidades e os projetos que desenvolvi no **Programa Trilhas** e na graduação em Engenharia da Computação (UEMA).
+> Portfólio pessoal responsivo, com tema escuro, para apresentar minha trajetória, minhas habilidades e os projetos que desenvolvi no **Programa Trilhas** e na graduação em Engenharia da Computação (UEMA).
 
 ### 🔗 Acesse: **[lucasa51.github.io/PortifolioLucas](https://lucasa51.github.io/PortifolioLucas/)**
 
@@ -40,36 +40,40 @@ Todo o conteúdo do site (perfil, texto "Sobre mim", habilidades, certificados e
 
 ## Páginas
 
-| Página                         | O que mostra                                                                           |
-| ------------------------------ | -------------------------------------------------------------------------------------- |
-| **Início** (`index.html`)      | Foto, nome, cargo, atalhos para as outras páginas, certificados e redes sociais.       |
-| **Sobre mim** (`sobre.html`)   | Trajetória e objetivos, mais a lista de habilidades agrupadas por área.                |
-| **Projetos** (`projetos.html`) | Cards dos projetos agrupados em _Programa Trilhas_ e _Projetos acadêmicos e pessoais_. |
+| Página                         | O que mostra                                                                                                         |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| **Início** (`index.html`)      | Apresentação com foto, nome, subtítulo digitado, janela de código, principais tecnologias e os projetos em destaque. |
+| **Sobre mim** (`sobre.html`)   | Trajetória e objetivos, cartão de perfil com links e habilidades agrupadas por área.                                 |
+| **Projetos** (`projetos.html`) | Cards dos projetos agrupados em _Programa Trilhas_ e _Projetos acadêmicos e pessoais_.                               |
 
 ---
 
 ## Funcionalidades
 
-- **Projetos agrupados por categoria**, gerados a partir dos dados.
-- **Tags de tecnologias** em cada card de projeto.
-- **Dois links por projeto**: "Ver online" (versão publicada, quando existe) e "Código" (repositório no GitHub).
-- **Seção de habilidades** na página "Sobre mim".
+- **Tema escuro** com a mesma identidade visual do [README do meu perfil](https://github.com/lucasA51): fundo `#0d1117` com grade sutil e brilhos, degradê violeta → ciano → rosa e detalhes em fonte monoespaçada.
+- **Apresentação animada**: anel em degradê girando ao redor da foto, subtítulo "digitado" com cursor piscando e uma janela de código flutuante.
+- **Navegação fixa** no topo, com a página atual destacada e um link "Pular para o conteúdo" para quem navega pelo teclado.
+- **Projetos em destaque** na página inicial (os marcados com `destaque: true`).
+- **Cards de projeto** com cor de destaque própria, rótulo, bolinhas coloridas por tecnologia, selo "online" para os projetos publicados e botões "Ver online" e "Código".
+- **Projetos agrupados por categoria** e **habilidades agrupadas por área**, gerados a partir dos dados.
 - **Layout responsivo**, de celulares (360px) a monitores grandes.
-- **Acessibilidade**: HTML semântico (`main`, `header`, `nav`, `section`, `article`, `footer`), foco visível na navegação por teclado, `aria-label` nos links de ícone e texto alternativo nas imagens.
+- **Acessibilidade**: HTML semântico (`header`, `nav`, `main`, `section`, `article`, `footer`), foco visível, `aria-current` na navegação, `aria-label` nos links de ícone, texto alternativo nas imagens e animações desligadas para quem ativou "reduzir movimento" (`prefers-reduced-motion`).
 - **Fallbacks**: imagem padrão se uma capa não carregar, botão "Link em breve" para projetos sem link e mensagem amigável se não houver projetos.
 - **Meta tags Open Graph**, para o link aparecer com título, descrição e imagem quando compartilhado.
-- **Sem dependências**: só HTML, CSS e JavaScript puro, sem frameworks e sem etapa de build.
+- **Sem frameworks**: só HTML, CSS e JavaScript puro, sem etapa de build. O único recurso externo são as fontes Inter e JetBrains Mono, do Google Fonts.
 
 ---
 
 ## Tecnologias
 
-| Tecnologia            | Uso                                                                                          |
-| --------------------- | -------------------------------------------------------------------------------------------- |
-| **HTML5**             | Estrutura semântica das páginas e meta tags.                                                 |
-| **CSS3**              | Variáveis (design tokens), Flexbox, CSS Grid, gradientes, `backdrop-filter` e media queries. |
-| **JavaScript (ES6+)** | Leitura dos dados, criação dos elementos no DOM e agrupamento dos projetos.                  |
-| **GitHub Pages**      | Hospedagem gratuita do site.                                                                 |
+| Tecnologia            | Uso                                                                                                                                                   |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **HTML5**             | Estrutura semântica das páginas e meta tags.                                                                                                          |
+| **CSS3**              | Variáveis (design tokens), Flexbox, CSS Grid, gradientes (`linear`, `radial` e `conic`), `color-mix()`, `backdrop-filter`, animações e media queries. |
+| **JavaScript (ES6+)** | Leitura dos dados, criação dos elementos no DOM, agrupamento dos projetos e destaques.                                                                |
+| **Google Fonts**      | Fontes Inter (texto) e JetBrains Mono (detalhes de código).                                                                                           |
+| **Prettier**          | Padronização da formatação do código.                                                                                                                 |
+| **GitHub Pages**      | Hospedagem gratuita do site.                                                                                                                          |
 
 ---
 
@@ -78,13 +82,13 @@ Todo o conteúdo do site (perfil, texto "Sobre mim", habilidades, certificados e
 ```mermaid
 flowchart LR
     A["js/dados.js<br/>(dados do portfólio)"] -->|"portfolioData"| B["js/script.js<br/>(renderização)"]
-    B -->|"perfil e redes sociais"| C["index.html"]
+    B -->|"perfil, stack e destaques"| C["index.html"]
     B -->|"texto e habilidades"| D["sobre.html"]
     B -->|"cards agrupados por categoria"| E["projetos.html"]
 ```
 
 1. `js/dados.js` define o objeto global `portfolioData` com `perfil`, `habilidades`, `certificados` e `projetos`.
-2. `js/script.js` espera o `DOMContentLoaded`, confere se os dados existem e preenche cada página: elementos com `data-perfil`, o texto do "Sobre mim", as tags de habilidades e os cards de projetos.
+2. `js/script.js` espera o `DOMContentLoaded`, confere se os dados existem e preenche cada página: elementos com `data-perfil`, links de redes sociais e certificados, a stack, o texto do "Sobre mim", as habilidades, os destaques e os cards de projetos.
 3. `css/style.css` concentra todo o estilo, compartilhado pelas três páginas.
 
 ---
@@ -93,16 +97,18 @@ flowchart LR
 
 ```text
 PortifolioLucas/
-├── index.html          # Página inicial
+├── index.html          # Página inicial (apresentação + destaques)
 ├── sobre.html          # Sobre mim + habilidades
 ├── projetos.html       # Projetos agrupados por categoria
+├── .prettierrc.json    # Regras do Prettier
+├── .editorconfig       # Indentação e codificação para qualquer editor
 ├── css/
 │   └── style.css       # Estilos, variáveis e responsividade
 ├── js/
 │   ├── dados.js        # Todo o conteúdo do site
 │   └── script.js       # Monta as páginas a partir dos dados
 └── assets/
-    └── img/            # Foto de perfil e capas dos projetos
+    └── img/            # Foto de perfil, favicon e capas dos projetos
 ```
 
 ---
@@ -114,16 +120,21 @@ Tudo é editado em **`js/dados.js`**; não é preciso mexer no HTML nem no CSS.
 ### Perfil
 
 ```javascript
-perfil: {
-  nome: "Lucas Andrade dos Santos",
-  cargo: "Desenvolvedor Front-end · Engenharia da Computação (UEMA)",
-  foto: "assets/img/foto-perfil.jpg",
-  sobre: `Primeiro parágrafo...
+const portfolioData = {
+  perfil: {
+    nome: "Lucas Andrade dos Santos",
+    cargo: "Desenvolvedor Front-end · Engenharia da Computação (UEMA)",
+    subtitulo: "Dev Front-end · Eng. da Computação @ UEMA", // linha "digitada"
+    resumo: "Frase de apresentação da página inicial...",
+    stack: ["HTML", "CSS", "JavaScript", "Figma"], // chips da página inicial
+    foto: "assets/img/foto-perfil.jpg",
+    sobre: `Primeiro parágrafo...
 
 Segundo parágrafo...`,
-  github: "https://github.com/lucasA51",
-  linkedin: "https://www.linkedin.com/in/135lucassantos"
-}
+    github: "https://github.com/lucasA51",
+    linkedin: "https://www.linkedin.com/in/135lucassantos",
+  },
+};
 ```
 
 - Cada linha em branco no texto `sobre` vira um novo parágrafo.
@@ -132,40 +143,50 @@ Segundo parágrafo...`,
 ### Habilidades
 
 ```javascript
-habilidades: [
-  {
-    grupo: "Front-end",
-    itens: ["HTML5 semântico", "CSS3", "JavaScript (ES6+)"],
-  },
-  { grupo: "Ferramentas e práticas", itens: ["Git", "GitHub", "Figma"] },
-];
+const portfolioData = {
+  habilidades: [
+    {
+      grupo: "Front-end",
+      itens: ["HTML5 semântico", "CSS3", "JavaScript (ES6+)"],
+    },
+    { grupo: "Ferramentas e práticas", itens: ["Git", "GitHub", "Figma"] },
+  ],
+};
 ```
 
 ### Projetos
 
 ```javascript
-projetos: [
-  {
-    categoria: "Programa Trilhas", // agrupa os cards
-    titulo: "Formulário de Inscrição — Desafio 2",
-    descricao: "Página de inscrição feita a partir de um layout no Figma...",
-    imagem: "assets/img/desafio2-formulario.jpg",
-    tecnologias: ["HTML5", "CSS3 (BEM)", "JavaScript"],
-    demo: "https://lucasa51.github.io/Desafio2Trilhas/", // opcional
-    url: "https://github.com/lucasA51/Desafio2Trilhas", // repositório
-  },
-];
+const portfolioData = {
+  projetos: [
+    {
+      categoria: "Programa Trilhas", // agrupa os cards
+      titulo: "Formulário de Inscrição",
+      rotulo: "Programa Trilhas · Desafio 2", // opcional
+      acento: "#a78bfa", // cor de destaque do card (opcional)
+      destaque: true, // aparece também na página inicial (opcional)
+      descricao: "Página de inscrição feita a partir de um layout no Figma...",
+      imagem: "assets/img/desafio2-formulario.jpg",
+      tecnologias: ["HTML5", "CSS3 (BEM)", "JavaScript"],
+      demo: "https://lucasa51.github.io/Desafio2Trilhas/", // opcional
+      url: "https://github.com/lucasA51/Desafio2Trilhas", // repositório
+    },
+  ],
+};
 ```
 
 - As categorias aparecem na ordem em que surgem na lista.
-- Sem `demo`, o card mostra só o botão "Ver projeto". Sem `demo` e sem `url`, mostra "Link em breve".
+- Sem `demo`, o card mostra só o botão "Ver código". Sem `demo` e sem `url`, mostra "Link em breve".
+- A cor da bolinha de cada tecnologia vem da tabela `CORES_TECNOLOGIAS`, em `js/script.js`.
 
 ### Certificados
 
 ```javascript
-certificados: {
-  urlPasta: "https://drive.google.com/drive/folders/...";
-}
+const portfolioData = {
+  certificados: {
+    urlPasta: "https://drive.google.com/drive/folders/...",
+  },
+};
 ```
 
 ---
@@ -219,6 +240,7 @@ Para publicar uma cópia: **Settings → Pages → Deploy from a branch → `mas
 
 - **Desafio 1:** primeira versão, com as páginas Início, Sobre mim e Projetos.
 - **Desafio Final:** inclusão do Desafio 2 e dos exercícios do Trilhas, agrupamento dos projetos por categoria, tags de tecnologias, links para as versões publicadas, seção de habilidades, meta tags e publicação no GitHub Pages.
+- **Redesenho:** tema escuro com a identidade do perfil no GitHub, cabeçalho fixo, apresentação animada, projetos em destaque, novos cards e código padronizado com o Prettier.
 
 ---
 
