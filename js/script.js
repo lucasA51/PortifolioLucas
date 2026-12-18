@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 2. Inicializa as seções da página atual
   inicializarPerfil();
   inicializarSobre();
+  inicializarHabilidades();
   inicializarProjetos();
   inicializarCertificados();
   inicializarRedesSociais();
@@ -129,16 +130,142 @@ function inicializarSobre() {
   });
 }
 
-//  Renderiza dinamicamente os cards de projetos na página projetos.html.
+// Renderiza as habilidades agrupadas por área na página sobre.html.
+function inicializarHabilidades() {
+  const container = document.getElementById('habilidades-lista');
+  if (!container) return;
+
+  const grupos = portfolioData.habilidades;
+  if (!Array.isArray(grupos) || grupos.length === 0) {
+    container.closest('.card-sobre')?.remove();
+    return;
+  }
+
+  container.innerHTML = '';
+  grupos.forEach(({ grupo, itens }) => {
+    if (!Array.isArray(itens) || itens.length === 0) return;
+
+    const bloco = document.createElement('div');
+    bloco.className = 'habilidades-grupo';
+
+    const titulo = document.createElement('h3');
+    titulo.className = 'habilidades-titulo';
+    titulo.textContent = grupo;
+
+    bloco.appendChild(titulo);
+    bloco.appendChild(criarListaTags(itens));
+    container.appendChild(bloco);
+  });
+}
+
+// Cria uma lista de "tags" (usada nas habilidades e nas tecnologias dos projetos).
+function criarListaTags(itens) {
+  const lista = document.createElement('ul');
+  lista.className = 'lista-tags';
+  itens.forEach(texto => {
+    const item = document.createElement('li');
+    item.className = 'tag';
+    item.textContent = texto;
+    lista.appendChild(item);
+  });
+  return lista;
+}
+
+// Cria um botão de link do card (abre em nova aba).
+function criarBotaoCard(texto, href, classeExtra) {
+  const link = document.createElement('a');
+  link.className = classeExtra ? `btn-card ${classeExtra}` : 'btn-card';
+  link.textContent = texto;
+  link.href = href;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  return link;
+}
+
+// Monta o card de um projeto.
+function criarCardProjeto(proj, index) {
+  const card = document.createElement('article');
+  card.className = 'card-projeto';
+
+  // Imagem com fallback
+  const imgWrapper = document.createElement('div');
+  imgWrapper.className = 'card-imagem-wrapper';
+
+  const img = document.createElement('img');
+  img.className = 'card-imagem';
+  img.src = proj.imagem || 'assets/img/projeto-exemplo.svg';
+  img.alt = `Imagem ilustrativa do projeto: ${proj.titulo || 'Sem título'}`;
+  img.loading = 'lazy';
+  img.onerror = () => {
+    img.onerror = null;
+    img.src = 'assets/img/projeto-exemplo.svg';
+  };
+  imgWrapper.appendChild(img);
+
+  // Corpo do card
+  const corpo = document.createElement('div');
+  corpo.className = 'card-conteudo';
+
+  const titulo = document.createElement('h4');
+  titulo.className = 'card-titulo';
+  titulo.textContent = proj.titulo || `Projeto ${index + 1}`;
+
+  const desc = document.createElement('p');
+  desc.className = 'card-descricao';
+  desc.textContent = proj.descricao || 'Projeto desenvolvido durante a trilha de aprendizado.';
+
+  corpo.appendChild(titulo);
+  corpo.appendChild(desc);
+
+  if (Array.isArray(proj.tecnologias) && proj.tecnologias.length > 0) {
+    const tags = criarListaTags(proj.tecnologias);
+    tags.classList.add('card-tags');
+    tags.setAttribute('aria-label', 'Tecnologias utilizadas');
+    corpo.appendChild(tags);
+  }
+
+  // Botões: versão publicada (se houver) e repositório
+  const acoes = document.createElement('div');
+  acoes.className = 'card-acoes';
+
+  const temDemo = proj.demo && proj.demo.trim() !== '';
+  const temRepo = proj.url && proj.url.trim() !== '';
+
+  if (temDemo) {
+    acoes.appendChild(criarBotaoCard('Ver online', proj.demo, 'btn-card--destaque'));
+  }
+
+  if (temRepo) {
+    acoes.appendChild(criarBotaoCard(temDemo ? 'Código' : 'Ver projeto', proj.url));
+  }
+
+  if (!temDemo && !temRepo) {
+    const link = document.createElement('a');
+    link.className = 'btn-card desabilitado';
+    link.href = '#';
+    link.textContent = 'Link em breve';
+    link.setAttribute('aria-disabled', 'true');
+    link.addEventListener('click', (e) => e.preventDefault());
+    acoes.appendChild(link);
+  }
+
+  corpo.appendChild(acoes);
+  card.appendChild(imgWrapper);
+  card.appendChild(corpo);
+  return card;
+}
+
+// Renderiza dinamicamente os cards de projetos na página projetos.html,
+// agrupados pela propriedade "categoria" de cada projeto.
 function inicializarProjetos() {
-  const gridProjetos = document.getElementById('projetos-grid');
-  if (!gridProjetos) return;
+  const containerProjetos = document.getElementById('projetos-grid');
+  if (!containerProjetos) return;
 
   const projetos = portfolioData.projetos;
 
   // Estado vazio caso não haja projetos cadastrados
   if (!projetos || !Array.isArray(projetos) || projetos.length === 0) {
-    gridProjetos.innerHTML = `
+    containerProjetos.innerHTML = `
       <div class="projetos-vazio">
         <p>Nenhum projeto cadastrado ainda.</p>
         <small>Adicione seus projetos no arquivo <code>js/dados.js</code>.</small>
@@ -147,59 +274,37 @@ function inicializarProjetos() {
     return;
   }
 
-  gridProjetos.innerHTML = '';
+  // Agrupa mantendo a ordem em que as categorias aparecem nos dados
+  const grupos = new Map();
+  projetos.forEach(proj => {
+    const categoria = proj.categoria || 'Projetos';
+    if (!grupos.has(categoria)) grupos.set(categoria, []);
+    grupos.get(categoria).push(proj);
+  });
 
-  projetos.forEach((proj, index) => {
-    const card = document.createElement('article');
-    card.className = 'card-projeto';
+  containerProjetos.innerHTML = '';
+  let indiceGlobal = 0;
 
-    // Imagem com fallback
-    const imgWrapper = document.createElement('div');
-    imgWrapper.className = 'card-imagem-wrapper';
+  grupos.forEach((lista, categoria) => {
+    const secao = document.createElement('section');
+    secao.className = 'grupo-projetos';
 
-    const img = document.createElement('img');
-    img.className = 'card-imagem';
-    img.src = proj.imagem || 'assets/img/projeto-exemplo.svg';
-    img.alt = `Imagem ilustrativa do projeto: ${proj.titulo || 'Sem título'}`;
-    img.onerror = () => {
-      img.src = 'assets/img/projeto-exemplo.svg';
-    };
-    imgWrapper.appendChild(img);
-
-    // Corpo do card
-    const corpo = document.createElement('div');
-    corpo.className = 'card-conteudo';
-
+    const idTitulo = `grupo-${indiceGlobal}`;
     const titulo = document.createElement('h3');
-    titulo.className = 'card-titulo';
-    titulo.textContent = proj.titulo || `Projeto ${index + 1}`;
+    titulo.className = 'grupo-projetos-titulo';
+    titulo.id = idTitulo;
+    titulo.textContent = categoria;
+    secao.setAttribute('aria-labelledby', idTitulo);
 
-    const desc = document.createElement('p');
-    desc.className = 'card-descricao';
-    desc.textContent = proj.descricao || 'Projeto desenvolvido durante a trilha de aprendizado.';
+    const grid = document.createElement('div');
+    grid.className = 'projetos-grid';
+    lista.forEach(proj => {
+      grid.appendChild(criarCardProjeto(proj, indiceGlobal));
+      indiceGlobal++;
+    });
 
-    const link = document.createElement('a');
-    link.className = 'btn-card';
-    link.textContent = 'Ver projeto';
-
-    if (proj.url && proj.url.trim() !== '') {
-      link.href = proj.url;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-    } else {
-      link.href = '#';
-      link.classList.add('desabilitado');
-      link.textContent = 'Link em breve';
-      link.addEventListener('click', (e) => e.preventDefault());
-    }
-
-    corpo.appendChild(titulo);
-    corpo.appendChild(desc);
-    corpo.appendChild(link);
-
-    card.appendChild(imgWrapper);
-    card.appendChild(corpo);
-
-    gridProjetos.appendChild(card);
+    secao.appendChild(titulo);
+    secao.appendChild(grid);
+    containerProjetos.appendChild(secao);
   });
 }

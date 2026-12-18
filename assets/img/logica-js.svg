@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" width="600" height="340" role="img" aria-label="Editor de código com exercícios de lógica em JavaScript">
+  <defs>
+    <linearGradient id="fundoJs" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef9c3"/>
+      <stop offset="55%" stop-color="#f5f3ff"/>
+      <stop offset="100%" stop-color="#e0e7ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="340" fill="url(#fundoJs)"/>
+  <rect x="90" y="48" width="420" height="244" rx="14" fill="#18181b"/>
+  <circle cx="114" cy="70" r="6" fill="#f87171"/>
+  <circle cx="134" cy="70" r="6" fill="#fbbf24"/>
+  <circle cx="154" cy="70" r="6" fill="#34d399"/>
+  <text x="300" y="75" fill="#a1a1aa" font-family="monospace" font-size="13" text-anchor="middle">questao5.js</text>
+  <g font-family="monospace" font-size="17">
+    <text x="118" y="122"><tspan fill="#c084fc">let</tspan><tspan fill="#e4e4e7"> idade = </tspan><tspan fill="#fbbf24">23</tspan><tspan fill="#e4e4e7">;</tspan></text>
+    <text x="118" y="154"><tspan fill="#c084fc">if</tspan><tspan fill="#e4e4e7"> (idade &gt;= </tspan><tspan fill="#fbbf24">18</tspan><tspan fill="#e4e4e7">) {</tspan></text>
+    <text x="146" y="186"><tspan fill="#60a5fa">console</tspan><tspan fill="#e4e4e7">.log(</tspan><tspan fill="#86efac">"Maior de idade"</tspan><tspan fill="#e4e4e7">);</tspan></text>
+    <text x="118" y="218"><tspan fill="#e4e4e7">} </tspan><tspan fill="#c084fc">else</tspan><tspan fill="#e4e4e7"> { </tspan><tspan fill="#71717a">/* ... */</tspan><tspan fill="#e4e4e7"> }</tspan></text>
+  </g>
+  <rect x="418" y="236" width="68" height="40" rx="8" fill="#facc15"/>
+  <text x="452" y="264" fill="#18181b" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">JS</text>
+</svg>

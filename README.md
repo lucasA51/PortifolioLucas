@@ -3,241 +3,210 @@
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![Vanilla JS](https://img.shields.io/badge/Vanilla_JS-Zero_Deps-informational?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-Concluído-success?style=for-the-badge)
+![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222222?style=for-the-badge&logo=githubpages&logoColor=white)
 
-> Portfólio pessoal moderno, responsivo e minimalista, projetado para apresentar trajetória, projetos desenvolvidos, competências técnicas e certificados de desenvolvimento web.
+> Portfólio pessoal responsivo para apresentar minha trajetória, minhas habilidades e os projetos que desenvolvi no **Programa Trilhas** e na graduação em Engenharia da Computação (UEMA).
+
+### 🔗 Acesse: **[lucasa51.github.io/PortifolioLucas](https://lucasa51.github.io/PortifolioLucas/)**
+
+![Página inicial do portfólio](assets/img/portfolio.jpg)
 
 ---
 
 ## Sumário
 
-- [Visão Geral](#-visão-geral)
-- [Demonstração das Páginas](#-demonstração-das-páginas)
-- [Principais Recursos e Destaques](#-principais-recursos-e-destaques)
-- [Tecnologias Utilizadas](#-tecnologias-utilizadas)
-- [Arquitetura e Fluxo de Dados](#-arquitetura-e-fluxo-de-dados)
-- [Estrutura de Arquivos](#-estrutura-de-arquivos)
-- [Guia de Configuração e Customização](#-guia-de-configuração-e-customização)
-  - [Perfil e Redes Sociais](#1-perfil-e-redes-sociais)
-  - [Apresentação Pessoal (Sobre Mim)](#2-apresentação-pessoal-sobre-mim)
-  - [Certificados](#3-certificados)
-  - [Projetos](#4-projetos)
-- [Como Executar Localmente](#-como-executar-localmente)
-- [Publicação e Deploy](#-publicação-e-deploy)
-- [Autor](#-autor)
+- [Sobre o projeto](#sobre-o-projeto)
+- [Páginas](#páginas)
+- [Funcionalidades](#funcionalidades)
+- [Tecnologias](#tecnologias)
+- [Como funciona](#como-funciona)
+- [Estrutura de arquivos](#estrutura-de-arquivos)
+- [Como atualizar o conteúdo](#como-atualizar-o-conteúdo)
+- [Como executar localmente](#como-executar-localmente)
+- [Publicação](#publicação)
+- [Histórico](#histórico)
+- [Autor](#autor)
 
 ---
 
-## Visão Geral
+## Sobre o projeto
 
-Este projeto consiste em uma aplicação web estática criada para servir como vitrine profissional de projetos e qualificações. Desenvolvido no contexto do **Programa Trilhas** (Trilha de Desenvolvimento Front-end), o projeto foca em excelência nos fundamentos da web: **código limpo**, **semântica**, **acessibilidade** e **performance**.
+O portfólio nasceu no **Desafio 1** da Trilha de Desenvolvimento Front-end do Programa Trilhas e foi atualizado no **Desafio Final**, com os conhecimentos adquiridos ao longo do curso. A ideia é que ele funcione como uma ferramenta de apresentação profissional, para compartilhar em processos seletivos, entrevistas e candidaturas.
 
-O principal diferencial da aplicação é sua **arquitetura orientada a dados (data-driven)**: toda a informação do portfólio (biografia, dados de contato, redes sociais, links para certificados e lista de projetos) fica desacoplada do HTML e do CSS, centralizada no arquivo de dados `js/dados.js`. Dessa forma, o site pode ser atualizado e mantido com facilidade, sem a necessidade de reescrever estruturas de página ou manipular código de estilização.
-
----
-
-## Demonstração das Páginas
-
-O portfólio é organizado em três visões complementares:
-
-1. **Início (`index.html`):** Cartão de boas-vindas com foto de perfil, título profissional, botões de ação rápida e links para redes sociais (GitHub e LinkedIn).
-2. **Sobre Mim (`sobre.html`):** Apresentação detalhada da trajetória, motivações, valores e metas de carreira, com renderização dinâmica de múltiplos parágrafos.
-3. **Projetos (`projetos.html`):** Grade responsiva com cards interativos de projetos em destaque, exibindo imagem, título descritivo, resumo técnico e botão para acesso ao repositório ou demonstração.
+Todo o conteúdo do site (perfil, texto "Sobre mim", habilidades, certificados e projetos) fica em um único arquivo, `js/dados.js`. As páginas HTML só têm a estrutura; o JavaScript lê os dados e monta o conteúdo. Para adicionar um projeto novo, basta editar esse arquivo.
 
 ---
 
-## Principais Recursos e Destaques
+## Páginas
 
-- ** Design Minimalista com Glassmorphism Suave:** Paleta em tons pastel (lavanda, lilás e azul) composta por gradientes radiais nativos em CSS (`radial-gradient`), combinada com botões translúcidos e efeito de desfoque (`backdrop-filter: blur`).
-- ** 100% Responsivo:** Grid e layout fluidos pensados com metodologia Mobile-First, adaptando-se confortavelmente desde smartphones (360px+) até monitores ultrawide.
-- ** Zero Dependências Externas:** Construído puramente com **Vanilla JavaScript**, sem bibliotecas ou frameworks pesados (como React, Vue ou Bootstrap), garantindo carregamento instantâneo e pontuação máxima em desempenho.
-- ** Acessibilidade e Semântica (a11y):** Uso rigoroso de tags semânticas (`<main>`, `<header>`, `<nav>`, `<article>`, `<footer>`), suporte a navegação por teclado (`:focus-visible`), atributos `aria-label` e ícones SVG inline otimizados.
-- ** Tratamento Defensivo:** Fallback automático para imagens com erro de carregamento e estado vazio amigável caso nenhum projeto esteja cadastrado.
-
----
-
-## Tecnologias Utilizadas
-
-| Tecnologia | Descrição |
+| Página | O que mostra |
 |---|---|
-| **HTML5** | Estruturação semântica, meta tags para SEO e compatibilidade multi-dispositivo. |
-| **CSS3** | Variáveis CSS (Design Tokens), Flexbox, CSS Grid, Glassmorphism, transições suaves e gradientes nativos. |
-| **JavaScript (ES6+)** | Manipulação dinâmica do DOM, renderização desacoplada de dados e controle de eventos. |
+| **Início** (`index.html`) | Foto, nome, cargo, atalhos para as outras páginas, certificados e redes sociais. |
+| **Sobre mim** (`sobre.html`) | Trajetória e objetivos, mais a lista de habilidades agrupadas por área. |
+| **Projetos** (`projetos.html`) | Cards dos projetos agrupados em *Programa Trilhas* e *Projetos acadêmicos e pessoais*. |
 
 ---
 
-## Arquitetura e Fluxo de Dados
+## Funcionalidades
 
-A aplicação adota um padrão de separação de responsabilidades simples e eficaz:
+- **Projetos agrupados por categoria**, gerados a partir dos dados.
+- **Tags de tecnologias** em cada card de projeto.
+- **Dois links por projeto**: "Ver online" (versão publicada, quando existe) e "Código" (repositório no GitHub).
+- **Seção de habilidades** na página "Sobre mim".
+- **Layout responsivo**, de celulares (360px) a monitores grandes.
+- **Acessibilidade**: HTML semântico (`main`, `header`, `nav`, `section`, `article`, `footer`), foco visível na navegação por teclado, `aria-label` nos links de ícone e texto alternativo nas imagens.
+- **Fallbacks**: imagem padrão se uma capa não carregar, botão "Link em breve" para projetos sem link e mensagem amigável se não houver projetos.
+- **Meta tags Open Graph**, para o link aparecer com título, descrição e imagem quando compartilhado.
+- **Sem dependências**: só HTML, CSS e JavaScript puro, sem frameworks e sem etapa de build.
+
+---
+
+## Tecnologias
+
+| Tecnologia | Uso |
+|---|---|
+| **HTML5** | Estrutura semântica das páginas e meta tags. |
+| **CSS3** | Variáveis (design tokens), Flexbox, CSS Grid, gradientes, `backdrop-filter` e media queries. |
+| **JavaScript (ES6+)** | Leitura dos dados, criação dos elementos no DOM e agrupamento dos projetos. |
+| **GitHub Pages** | Hospedagem gratuita do site. |
+
+---
+
+## Como funciona
 
 ```mermaid
 flowchart LR
-    A["js/dados.js<br/>(Fonte Única de Dados)"] -->|"Fornece portfolioData"| B["js/script.js<br/>(Engine de Renderização)"]
-    B -->|"Preenche elementos [data-perfil]"| C["index.html<br/>(Página Inicial)"]
-    B -->|"Injeta parágrafos semânticos"| D["sobre.html<br/>(Sobre Mim)"]
-    B -->|"Gera cards dinâmicos na grid"| E["projetos.html<br/>(Meus Projetos)"]
+    A["js/dados.js<br/>(dados do portfólio)"] -->|"portfolioData"| B["js/script.js<br/>(renderização)"]
+    B -->|"perfil e redes sociais"| C["index.html"]
+    B -->|"texto e habilidades"| D["sobre.html"]
+    B -->|"cards agrupados por categoria"| E["projetos.html"]
 ```
 
-1. **Camada de Dados (`js/dados.js`):** Expõe o objeto global `portfolioData` contendo as seções `perfil`, `certificados` e `projetos`.
-2. **Camada de Lógica (`js/script.js`):** Aguarda o evento `DOMContentLoaded`, valida a integridade dos dados e distribui as informações para as tags correspondentes usando seletores de atributo (`data-perfil`) ou geração programática de elementos HTML.
-3. **Camada de Apresentação (`*.html` + `css/style.css`):** Estrutura estática limpa e estilização compartilhada baseada em variáveis globais.
+1. `js/dados.js` define o objeto global `portfolioData` com `perfil`, `habilidades`, `certificados` e `projetos`.
+2. `js/script.js` espera o `DOMContentLoaded`, confere se os dados existem e preenche cada página: elementos com `data-perfil`, o texto do "Sobre mim", as tags de habilidades e os cards de projetos.
+3. `css/style.css` concentra todo o estilo, compartilhado pelas três páginas.
 
 ---
 
-## Estrutura de Arquivos
+## Estrutura de arquivos
 
 ```text
-portifolio-lucas/
-├── index.html              # Página inicial (perfil, menu principal e redes sociais)
-├── sobre.html              # Página com biografia e apresentação profissional
-├── projetos.html           # Página com a galeria de projetos em destaque
+PortifolioLucas/
+├── index.html          # Página inicial
+├── sobre.html          # Sobre mim + habilidades
+├── projetos.html       # Projetos agrupados por categoria
 ├── css/
-│   └── style.css           # Estilos unificados, design tokens e responsividade
+│   └── style.css       # Estilos, variáveis e responsividade
 ├── js/
-│   ├── dados.js            # Arquivo de configuração e dados (Single Source of Truth)
-│   └── script.js           # Lógica JavaScript (injeção no DOM e interatividade)
-├── assets/
-│   └── img/                # Fotos de perfil, capas dos projetos e ícones SVG
-├── .gitignore              # Arquivos e pastas desconsiderados pelo Git
-└── README.md               # Documentação completa do projeto
+│   ├── dados.js        # Todo o conteúdo do site
+│   └── script.js       # Monta as páginas a partir dos dados
+└── assets/
+    └── img/            # Foto de perfil e capas dos projetos
 ```
 
 ---
 
-## Guia de Configuração e Customização
+## Como atualizar o conteúdo
 
-Toda a personalização do portfólio é feita no arquivo:
+Tudo é editado em **`js/dados.js`**; não é preciso mexer no HTML nem no CSS.
 
-> **`js/dados.js`**
-
-Não é necessário alterar nenhuma linha dos arquivos HTML ou CSS para atualizar as informações do site.
-
-### 1. Perfil e Redes Sociais
-
-No início do objeto `portfolioData`, edite a chave `perfil`:
+### Perfil
 
 ```javascript
 perfil: {
   nome: "Lucas Andrade dos Santos",
-  cargo: "Desenvolvedor Front-end no Programa Trilhas",
-  foto: "assets/img/foto-perfil.jpg", // Caminho local ou URL externa da imagem
+  cargo: "Desenvolvedor Front-end · Engenharia da Computação (UEMA)",
+  foto: "assets/img/foto-perfil.jpg",
+  sobre: `Primeiro parágrafo...
+
+Segundo parágrafo...`,
   github: "https://github.com/lucasA51",
   linkedin: "https://www.linkedin.com/in/135lucassantos"
 }
 ```
 
-- **Foto de perfil:** Recomenda-se imagem quadrada (ex: 500x500px). O CSS aplica corte circular automático.
-- **Redes Sociais:** Se algum dos links estiver vazio (`""`), o botão correspondente será ocultado automaticamente.
+- Cada linha em branco no texto `sobre` vira um novo parágrafo.
+- Se `github` ou `linkedin` ficar vazio, o ícone some.
 
-### 2. Apresentação Pessoal ("Sobre Mim")
-
-Defina o texto biográfico na propriedade `sobre`:
+### Habilidades
 
 ```javascript
-sobre: `Olá! Sou apaixonado por tecnologia e por transformar ideias em experiências digitais...
-
-Como estudante de Front-end pelo Programa Trilhas, busco construir uma base técnica sólida...`
+habilidades: [
+  { grupo: "Front-end", itens: ["HTML5 semântico", "CSS3", "JavaScript (ES6+)"] },
+  { grupo: "Ferramentas e práticas", itens: ["Git", "GitHub", "Figma"] }
+]
 ```
 
-> **Dica:** Parágrafos separados por linhas em branco no texto serão renderizados automaticamente como tags `<p>` individuais na página `sobre.html`.
-
-### 3. Certificados
-
-Configure o link para o diretório de certificados (ex.: pasta pública no Google Drive):
-
-```javascript
-certificados: {
-  urlPasta: "https://drive.google.com/drive/folders/SEU_LINK_AQUI"
-}
-```
-
-O botão **"Acesse os meus certificados"** na página inicial direcionará o usuário para esta URL em uma nova aba.
-
-### 4. Projetos
-
-A seção de projetos é gerenciada através de uma lista de objetos:
+### Projetos
 
 ```javascript
 projetos: [
   {
-    titulo: "Filtro Digital",
-    descricao: "Implementa filtro passa alta e baixa em python e demonstra propriedades graficamente.",
-    imagem: "assets/img/projeto-1.jpg",
-    url: "https://github.com/lucasA51/ProjetoFiltroDigital"
-  },
-  {
-    titulo: "Sensor MQTT",
-    descricao: "Simulação de sensor de distância enviando dados via MQTT para dashboard e SQLite.",
-    imagem: "assets/img/projeto-2.png",
-    url: "https://github.com/lucasA51/sensor-mqtt"
+    categoria: "Programa Trilhas",              // agrupa os cards
+    titulo: "Formulário de Inscrição — Desafio 2",
+    descricao: "Página de inscrição feita a partir de um layout no Figma...",
+    imagem: "assets/img/desafio2-formulario.jpg",
+    tecnologias: ["HTML5", "CSS3 (BEM)", "JavaScript"],
+    demo: "https://lucasa51.github.io/Desafio2Trilhas/", // opcional
+    url: "https://github.com/lucasA51/Desafio2Trilhas"   // repositório
   }
 ]
 ```
 
-- **Adicionar:** Duplique um bloco de objeto dentro do array `projetos`.
-- **Remover:** Exclua o bloco do projeto indesejado.
-- **Link em breve:** Se deixar `url: ""`, o card exibirá o botão desabilitado com o rótulo *"Link em breve"*.
+- As categorias aparecem na ordem em que surgem na lista.
+- Sem `demo`, o card mostra só o botão "Ver projeto". Sem `demo` e sem `url`, mostra "Link em breve".
+
+### Certificados
+
+```javascript
+certificados: {
+  urlPasta: "https://drive.google.com/drive/folders/..."
+}
+```
 
 ---
 
-## Como Executar Localmente
+## Como executar localmente
 
-Por se tratar de um site estático puro, não há etapas de compilação ou instalação de pacotes gerenciados via npm/yarn.
+Não há instalação nem build.
 
-### Pré-requisitos
-- Um navegador web moderno (Google Chrome, Firefox, Edge, Safari, Opera).
+```bash
+git clone https://github.com/lucasA51/PortifolioLucas.git
+cd PortifolioLucas
+```
 
-### Passo a Passo
+Depois, use uma das opções:
 
-1. **Clone o repositório:**
-   ```bash
-   git clone https://github.com/lucasA51/PortifolioLucas.git
-   cd PortifolioLucas
-   ```
+- abrir o `index.html` direto no navegador;
+- usar a extensão **Live Server** do VS Code;
+- subir um servidor local com Python e acessar `http://localhost:8000`:
 
-2. **Execute a aplicação por uma das opções:**
-
-   - **Opção 1 — Abertura Direta:**  
-     Dê um duplo clique no arquivo `index.html` ou abra-o diretamente no seu navegador.
-
-   - **Opção 2 — Extensão Live Server (VS Code):**  
-     Abra a pasta do projeto no VS Code, clique com o botão direito no `index.html` e escolha **"Open with Live Server"**.
-
-   - **Opção 3 — Servidor Local com Python:**  
-     No terminal, dentro da pasta do projeto, execute:
-     ```bash
-     # Python 3
-     python3 -m http.server 8000
-     ```
-     Em seguida, acesse no navegador: `http://localhost:8000`
+  ```bash
+  python3 -m http.server 8000
+  ```
 
 ---
 
-## Publicação e Deploy
+## Publicação
 
-Como a estrutura utiliza referências e caminhos relativos para todos os assets e scripts, o projeto está pronto para deploy instantâneo em qualquer plataforma de hospedagem de páginas estáticas:
+O site está publicado com **GitHub Pages** a partir da branch `master` (pasta raiz). Como todos os caminhos são relativos, qualquer push na `master` atualiza o site em [lucasa51.github.io/PortifolioLucas](https://lucasa51.github.io/PortifolioLucas/).
 
-- **GitHub Pages:**
-  1. Vá em **Settings** > **Pages** no repositório.
-  2. Em **Source**, selecione `Deploy from a branch`.
-  3. Escolha o branch `master` (ou `main`) e o diretório `/ (root)`.
-  4. Salve e acesse pela URL pública gerada.
-- **Vercel / Netlify:**
-  - Basta conectar o repositório; o deploy ocorre sem necessidade de comando de build.
+Para publicar uma cópia: **Settings → Pages → Deploy from a branch → `master` / `(root)`**.
+
+---
+
+## Histórico
+
+- **Desafio 1:** primeira versão, com as páginas Início, Sobre mim e Projetos.
+- **Desafio Final:** inclusão do Desafio 2 e dos exercícios do Trilhas, agrupamento dos projetos por categoria, tags de tecnologias, links para as versões publicadas, seção de habilidades, meta tags e publicação no GitHub Pages.
 
 ---
 
 ## Autor
 
-**Lucas Andrade dos Santos**  
-*Desenvolvedor Front-end em formação no Programa Trilhas*
+**Lucas Andrade dos Santos**
+Estudante de Engenharia da Computação (UEMA) e desenvolvedor front-end em formação no Programa Trilhas.
 
+- **Portfólio:** [lucasa51.github.io/PortifolioLucas](https://lucasa51.github.io/PortifolioLucas/)
 - **GitHub:** [@lucasA51](https://github.com/lucasA51)
 - **LinkedIn:** [Lucas Santos](https://www.linkedin.com/in/135lucassantos)
-
----
-
-<div align="center">
-  <sub>Desenvolvido com dedicação durante a Trilha de Desenvolvimento Front-end do Programa Trilhas.</sub>
-</div>
