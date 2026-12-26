@@ -134,6 +134,24 @@ Sou movido pela curiosidade e pelo trabalho em equipe. Busco oportunidades para 
     },
     {
       categoria: "Projetos acadêmicos e pessoais",
+      titulo: "Arbor Dashboard",
+      rotulo: "Dados Geoespaciais",
+      acento: "#a3e635",
+      descricao:
+        "Mapa interativo da arborização e do calor urbano em São Luís, Teresina, Rio de Janeiro e Cuiabá. Um pipeline em Python reúne dados do Censo 2022, de satélites e do OpenStreetMap em hexágonos, e o site calcula no navegador a relação entre copa das árvores e temperatura do solo.",
+      imagem: "assets/img/arbor.jpg",
+      tecnologias: [
+        "TypeScript",
+        "React",
+        "Next.js",
+        "MapLibre",
+        "deck.gl",
+        "Python",
+      ],
+      url: "https://github.com/lucasA51/TreeWebApp",
+    },
+    {
+      categoria: "Projetos acadêmicos e pessoais",
       titulo: "O Arauto do Rei",
       rotulo: "Engenharia de Software",
       acento: "#f0b429",
